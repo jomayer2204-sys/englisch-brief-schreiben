@@ -439,15 +439,15 @@ const ACT_ICO = { a:['⚽', '👵'], b:['🛍️', '🎬'] };
 const BSP = [
   { cls:'c1', ico:'🏠', right:true, lines:['5 Hoe Lane', 'Plymouth PL4 7AA', '6th November'], title:'Teil 1: Adresse und Datum',
     text:'Rechts oben steht deine Adresse. Darunter steht das Datum.' },
-  { cls:'c2', ico:'👋', lines:['Dear Maike', 'How are you?'], title:'Teil 2: Anrede',
+  { cls:'c2', ico:'👋', lines:['Dear Maike', 'How are you?'], title:'Teil 2: Begrüßung',
     text:'Du beginnst mit Dear und dem Namen. Dann fragst du: How are you? (Wie geht es dir?)' },
-  { cls:'c3', ico:'💬', lines:['I\'m tired because I went to bed late last night. It was Guy Fawkes Day and we watched the fireworks in the park. They were great.'], title:'Teil 3: Erzählen',
+  { cls:'c3', ico:'💬', lines:['I\'m tired because I went to bed late last night. It was Guy Fawkes Day and we watched the fireworks in the park. They were great.'], title:'Teil 3: Erzähle von dir',
     text:'Du erzählst, was passiert ist. Es ist schon vorbei: went, watched, were. Mit because (weil) verbindest du Sätze.' },
-  { cls:'c3', ico:'❓', lines:['What did you do last week? Did you go to a party too?'], title:'Teil 3: Frage',
+  { cls:'c5', ico:'❓', lines:['What did you do last week? Did you go to a party too?'], title:'Teil 4: Stelle Fragen',
     text:'Du fragst deinen Freund: Was hast du gemacht? What did you do …?' },
-  { cls:'c4', ico:'📬', lines:['Please write back soon.'], title:'Teil 4: Bitte um Antwort',
+  { cls:'c4', ico:'📬', lines:['Please write back soon.'], title:'Teil 5: Bitte um Antwort',
     text:'Please write back soon. heißt: Bitte schreib bald zurück.' },
-  { cls:'c4', ico:'💙', lines:['Best wishes', 'Mia'], title:'Teil 4: Gruß und Name',
+  { cls:'c4', ico:'💙', lines:['Best wishes', 'Mia'], title:'Teil 5: Gruß und Name',
     text:'Ein netter Gruß und dein Name.' }
 ];
 function beispiel(){
@@ -469,7 +469,7 @@ function beispiel(){
     el('div', { class:'paper' }, blocks), cnt, expl,
     el('div', { class:'card' }, el('h2', {}, 'Neue Wörter'),
       el('div', { class:'words' }, vocab.map(v => el('div', {}, el('b', {}, v[0]), ' = ' + v[1])))),
-    el('div', { class:'actions' }, el('a', { class:'btn', href:'#/s/durcheinander' }, 'Weiter zu Schritt 2')));
+    el('div', { class:'actions' }, el('a', { class:'btn', href:'#/s/durcheinander' }, 'Weiter zu Schritt 2'), el('a', { class:'btn sec', href:'Beispielbrief_zum_Einkleben.pdf', target:'_blank', rel:'noopener' }, '📄 Beispielbrief zum Einkleben (PDF)')));
 }
 
 /* ================= Schritt 3: Lückenbrief ================= */
@@ -566,13 +566,13 @@ function wizard(){
         field('Datum', 'date', 'z. B. 21st December'),
         el('p', { class:'hint' }, 'Im Heft schreibst du beides rechts oben.')];
     } else if (step === 2){
-      body = [el('h2', {}, '👋 Teil 2: Anrede'),
+      body = [el('h2', {}, '👋 Teil 2: Begrüßung'),
         el('p', {}, 'Wie fängst du an?'), radios('greet', ['Dear', 'Hi']),
         field('Name deines Freundes (ausgedacht)', 'name', 'z. B. Max'),
         el('p', { class:'hint' }, 'Danach schreibst du: How are you?')];
     } else if (step === 3){
       const a = S.set, ic = ACT_ICO[a.id];
-      body = [el('h2', {}, '💬 Teil 3: Erzählen'),
+      body = [el('h2', {}, '💬 Teil 3: Erzähle von dir'),
         el('div', { class:'given' },
           ic[0] + ' Samstag: ' + a.sat.de + ' → ', el('span', { class:'en' }, a.sat.en), el('br'),
           ic[1] + ' Sonntag: ' + a.sun.de + ' → ', el('span', { class:'en' }, a.sun.en)),
@@ -581,12 +581,12 @@ function wizard(){
         field('Sonntag: ein ganzer Satz', 's2', 'On Sunday I …'),
         el('p', { class:'hint' }, 'Tipp: Mit Then (dann) oder because (weil) wird dein Text besser.')];
     } else if (step === 4){
-      body = [el('h2', {}, '❓ Teil 3: Frage'),
+      body = [el('h2', {}, '❓ Teil 4: Stelle Fragen'),
         el('p', {}, 'Frage deinen Freund. Tippe auf eine Idee:'),
         chips(S.set.qs, t => { S.q = t; draw(); }),
         field('Deine Frage', 'q', 'What did you do …?')];
     } else if (step === 5){
-      body = [el('h2', {}, '💙 Teil 4: Gruß und Name'),
+      body = [el('h2', {}, '💙 Teil 5: Schluss und Name'),
         el('p', {}, 'Davor steht immer: Please write back soon.'),
         el('p', {}, 'Welchen Gruß möchtest du?'), radios('close', ['Best wishes', 'Love', 'Lots of love']),
         field('Dein Vorname', 'me', 'z. B. Anna')];
@@ -621,13 +621,13 @@ function wsHTML(){
     '<h2>✉️ Brief ' + no + '</h2>'
     + '<div class="box"><b>Dein Wochenende:</b><br>' + sat + '<br>' + sun + '<br><b>Frage-Idee:</b> ' + q + '</div>'
     + '<div class="lbl">🏠 1 Adresse und Datum (rechts oben)</div>' + lines(2)
-    + '<div class="lbl">👋 2 Anrede und How are you?</div>' + lines(2)
-    + '<div class="lbl">💬 3 Erzählen: Samstag und Sonntag</div>' + lines(4)
-    + '<div class="lbl">❓ 4 Frage an deinen Freund</div>' + lines(1)
-    + '<div class="lbl">💙 5 Please write back soon. – Gruß – Name</div>' + lines(3);
+    + '<div class="lbl">👋 2 Begrüßung: Dear … und How are you?</div>' + lines(2)
+    + '<div class="lbl">💬 3 Erzähle von dir: Samstag und Sonntag</div>' + lines(4)
+    + '<div class="lbl">❓ 4 Stelle Fragen an deinen Freund</div>' + lines(1)
+    + '<div class="lbl">💙 5 Schluss: Please write back soon. – Gruß – Name</div>' + lines(3);
   return '<div class="ws">'
     + '<h1>Englisch · Einen Brief schreiben</h1><p>Name: ______________________ &nbsp; Datum: ______________</p>'
-    + '<div class="box small"><b>So geht es:</b> 🏠 Adresse und Datum · 👋 Dear … und How are you? · 💬 Erzählen (went, played …) · ❓ Frage · 💙 Please write back soon., Gruß, Name</div>'
+    + '<div class="box small"><b>So geht es:</b> 🏠 1 Adresse und Datum · 👋 2 Begrüßung (Dear … und How are you?) · 💬 3 Erzähle von dir (went, played …) · ❓ 4 Stelle Fragen · 💙 5 Schluss (Please write back soon., Gruß, Name)</div>'
     + '<div class="box small"><b>Hilfe:</b> then = dann · because = weil · play → played · go → went · watch → watched · visit → visited · It was great.</div>'
     + letter(1, '⚽ Samstag: Fußball spielen (play football)', '👵 Sonntag: Oma besuchen (visit my grandma)', 'What did you do at the weekend?')
     + '<div class="pb"></div>'
@@ -648,13 +648,13 @@ function arbeitsblatt(){
 const STATIONS = {
   beispiel: { ico:'📖', title:'Beispielbrief', desc:'Der Brief aus dem Buch', cls:'t1', direct:true, start: beispiel },
   durcheinander: { ico:'🧩', title:'Brief ordnen', desc:'Die Absätze sind durcheinander', cls:'t2',
-    merk: '<p>Die Absätze von Mias Brief sind durcheinander. Bring sie in die richtige Reihenfolge:</p><ol><li>🏠 Adresse und Datum</li><li>👋 Anrede und How are you?</li><li>💬 Erzählen und ❓ Frage</li><li>💙 Please write back soon., Gruß, Name</li></ol>',
+    merk: '<p>Die Absätze von Mias Brief sind durcheinander. Bring sie in die richtige Reihenfolge:</p><ol><li>🏠 Adresse und Datum</li><li>👋 Begrüßung und How are you?</li><li>💬 Erzähle von dir</li><li>❓ Stelle Fragen</li><li>💙 Schluss: Please write back soon., Gruß, Name</li></ol>',
     start: () => order(ABSAETZE, { id:'durcheinander', title:'Brief ordnen', task:'Tippe die Absätze in der richtigen Reihenfolge an.', next:'luecken', again:() => STATIONS.durcheinander.start() }) },
   luecken: { ico:'🔤', title:'Wörter fehlen', desc:'Lückenbrief', cls:'t3',
     merk: '<p>In diesen Briefen fehlen Wörter. Die Wörter stehen in der Wortkiste. Wähle für jede Lücke das passende Wort.</p>',
     start: () => cloze(CLOZE, { id:'luecken', title:'Wörter fehlen', next:'schreiben', again:() => STATIONS.luecken.start() }) },
   schreiben: { ico:'✍️', title:'Dein Brief', desc:'Schritt für Schritt', cls:'t4',
-    merk: '<p>Jetzt schreibst du deinen eigenen Brief. Wir machen es ganz langsam:</p><ol><li>🗓️ Du bekommst zwei Aktivitäten vom Wochenende.</li><li>🏠 Adresse und Datum</li><li>👋 Anrede</li><li>💬 Erzählen und ❓ Frage</li><li>💙 Gruß und Name</li></ol><p class="hint">Dein Brief wird nicht gespeichert.</p>',
+    merk: '<p>Jetzt schreibst du deinen eigenen Brief. Wir machen es ganz langsam:</p><ol><li>🗓️ Du bekommst zwei Aktivitäten vom Wochenende.</li><li>🏠 Adresse und Datum</li><li>👋 Begrüßung</li><li>💬 Erzähle von dir</li><li>❓ Stelle Fragen</li><li>💙 Schluss und Name</li></ol><p class="hint">Dein Brief wird nicht gespeichert.</p>',
     start: () => wizard(), startLabel:'Brief schreiben' },
   arbeitsblatt: { ico:'🖨️', title:'Arbeitsblatt', desc:'Zwei Briefe zum Drucken', cls:'t5', direct:true, start: arbeitsblatt },
   anrede: { ico:'💌', title:'Anfang und Schluss', desc:'Adresse, Dear, Best wishes', cls:'t6',
@@ -689,6 +689,7 @@ function home(){
       el('p', {}, 'Mit dem Handy öffnen: QR-Code scannen.')),
     el('h2', {}, 'Schritt für Schritt'),
     el('div', { class:'tiles' }, PATH.map((id, k) => tile(id, String(k + 1)))),
+    el('div', { class:'card' }, el('p', {}, el('b', {}, 'Zum Ausdrucken: '), 'Der Beispielbrief zweimal auf einer A4-Seite, zum Einkleben ins Heft.'), el('div', { class:'actions' }, el('a', { class:'btn sec', href:'Beispielbrief_zum_Einkleben.pdf', target:'_blank', rel:'noopener' }, '📄 Beispielbrief zum Einkleben (PDF)'))),
     el('h2', {}, 'Noch mehr trainieren'),
     el('div', { class:'tiles' }, FESTIGEN.map(id => tile(id))));
 }
