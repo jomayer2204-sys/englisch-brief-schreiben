@@ -104,6 +104,10 @@ footer button{background:none;border:0;color:var(--accent);text-decoration:under
 .blk.on{border-color:var(--accent);background:var(--accent-soft)}
 .blk.c1{border-left-color:#e0574d}.blk.c2{border-left-color:#e0a400}.blk.c3{border-left-color:#1f9d62}.blk.c4{border-left-color:#2f8fe0}.blk.c5{border-left-color:#8f5bdb}
 .blk.right.c1{border-right-color:#e0574d}
+.blk{display:flex;gap:12px;align-items:flex-start}
+.blk .bi{font-size:1.7rem;line-height:1.2;flex:none}
+.blk .bt{flex:1}
+.bigico{font-size:2rem}
 .expl{background:var(--accent-soft);border-radius:12px;padding:10px 14px;margin:10px 0;min-height:3.2em}
 .words{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:6px 0}
 .cl{margin:.3em 0;line-height:2.2}
@@ -194,67 +198,39 @@ function grade(pts, max){
 }
 
 /* ================= Aufgaben ================= */
-/* Anrede, Aufbau, Schluss (Skills File SF 5) */
+/* Anrede, Aufbau, Schluss */
 const ANREDE = [
-  { t:'mc', q:'Wo steht in einem englischen Brief die Adresse?', a:'rechts oben', w:['links unten','in der Mitte','ganz am Ende'], why:'Die Adresse steht rechts oben, darunter kommt das Datum.' },
-  { t:'mc', q:'Was kommt direkt unter die Adresse?', a:'das Datum', w:['die Anrede','dein Name','die Schlussformel'], why:'Unter die Adresse schreibst du das Datum.' },
-  { t:'mc', q:'Wie schreibst du das Datum richtig?', a:'6th November', w:['6th november','November 6 th','six November'], why:'Monate schreibt man im Englischen immer groß: 6th November.' },
-  { t:'mc', q:'Wie fängst du einen Brief an deine Freundin Maike an?', a:'Dear Maike', w:['dear Maike','Dear to Maike','To Maike'], why:'Dear und der Name werden großgeschrieben.' },
-  { t:'mc', q:'Welche Anrede passt auch zu einem Freund?', a:'Hi Max!', w:['Dear Sir or Madam','Yours faithfully','Goodbye Max'], why:'Hi Max! ist locker und passt zu Freunden.' },
-  { t:'mc', q:'Was fragst du direkt nach der Anrede?', a:'Wie es deinem Freund geht: How are you?', w:['Wie alt er ist','Wo er wohnt','Was er zum Geburtstag möchte'], why:'Nach der Anrede fragst du, wie es ihm oder ihr geht: How are you?' },
-  { t:'mc', q:'Mit welchem Satz kannst du deinen Brief gut beginnen?', a:'Thanks for your letter.', w:['Goodbye and thanks.','Dear Sir or Madam.','Please write back soon.'], why:'Please write back soon passt an das Ende des Briefes.' },
-  { t:'mc', q:'Welche Schlussformel passt zu einem Freund?', a:'Best wishes', w:['Yours faithfully','Dear friend','Goodbye Mr Smith'], why:'Best wishes, Love und Lots of love sind freundliche Grüße. Yours faithfully ist für förmliche Briefe.' },
-  { t:'mc', q:'Welche Schlussformel ist am persönlichsten (für beste Freunde oder Familie)?', a:'Lots of love', w:['Yours sincerely','Yours faithfully','Dear Sir'], why:'Lots of love ist sehr herzlich.' },
-  { t:'mc', q:'Was steht ganz am Ende des Briefes?', a:'die Schlussformel und dein Name', w:['die Adresse','das Datum','die Anrede'], why:'Zum Schluss: ein freundlicher Gruß (z. B. Best wishes) und dein Name.' },
-  { t:'mc', q:'Was steht direkt vor der Schlussformel?', a:'Please write back soon.', w:['Thanks for your letter.','Dear Tom','Last weekend I went to Munich.'], why:'Mit Please write back soon. bittest du um Antwort.' },
-  { t:'mc', q:'Wie schreibst du „ich“ mitten im Satz?', a:'I', w:['i','me','Ich'], why:'I wird im Englischen immer großgeschrieben.' },
-  { t:'mc', q:'Welcher Satz ist richtig geschrieben?', a:'On Saturday I went to the park.', w:['On saturday I went to the park.','On Saturday i went to the park.','On Saturday I went to the Park.'], why:'Wochentage schreibt man groß, park mitten im Satz klein.' }
+  { t:'mc', q:'Wo steht die Adresse im Brief?', a:'rechts oben', w:['links unten','ganz am Ende'], why:'Die Adresse steht rechts oben.' },
+  { t:'mc', q:'Was steht unter der Adresse?', a:'das Datum', w:['die Anrede','dein Name'], why:'Unter der Adresse steht das Datum.' },
+  { t:'mc', q:'Wie fängst du den Brief an Maike an?', a:'Dear Maike', w:['dear Maike','To Maike'], why:'Dear und der Name werden großgeschrieben.' },
+  { t:'mc', q:'Was fragst du gleich nach der Anrede?', a:'How are you?', w:['What is your name?','Where is school?'], why:'Du fragst: How are you? (Wie geht es dir?)' },
+  { t:'mc', q:'Welcher Gruß passt zum Schluss?', a:'Best wishes', w:['Good morning','Thank you'], why:'Best wishes heißt: Viele Grüße.' },
+  { t:'mc', q:'Was steht vor dem Gruß?', a:'Please write back soon.', w:['Dear Maike','How are you?'], why:'Du bittest um eine Antwort.' },
+  { t:'mc', q:'Was steht ganz am Ende?', a:'dein Name', w:['die Adresse','das Datum'], why:'Zum Schluss schreibst du deinen Namen.' },
+  { t:'mc', q:'Wie schreibst du „ich“ auf Englisch?', a:'I', w:['i','me'], why:'I schreibt man immer groß.' },
+  { t:'mc', q:'Welcher Satz ist richtig geschrieben?', a:'On Saturday I went to the park.', w:['On saturday I went to the park.','On Saturday i went to the park.'], why:'Wochentage und I schreibt man groß.' }
 ];
-/* Redewendungen */
+/* Wichtige Sätze */
 const PHRASES = [
-  { t:'mc', q:'Wie sagst du: „Wie geht es dir?“', a:'How are you?', w:['What are you?','How is you?','How do you do you?'] },
-  { t:'mc', q:'Wie sagst du: „Ich hoffe, es geht dir gut.“', a:'I hope you are fine.', w:['I hope you is fine.','I hoping you are fine.','I hope you fine.'] },
-  { t:'mc', q:'Wie sagst du: „Danke für deinen Brief.“', a:'Thanks for your letter.', w:['Thanks to your letter.','Thank for your letter.','Thanks of your letter.'] },
-  { t:'mc', q:'Wie sagst du: „Bitte schreib bald zurück.“', a:'Please write back soon.', w:['Please write soon back.','Please writes back soon.','Please write back for soon.'] },
-  { t:'mc', q:'Wie sagst du: „Was hast du letzte Woche gemacht?“', a:'What did you do last week?', w:['What did you did last week?','What you did last week?','What do you did last week?'] },
-  { t:'mc', q:'Wie sagst du: „Bist du auch auf eine Party gegangen?“', a:'Did you go to a party too?', w:['Did you went to a party too?','Do you went to a party too?','Did you go to a party to?'] },
-  { t:'mc', q:'Wie sagst du: „Am Samstag bin ich in den Park gegangen.“', a:'On Saturday I went to the park.', w:['In Saturday I go to the park.','On Saturday I goed to the park.','At Saturday I went in park.'] },
-  { t:'mc', q:'Wie sagst du: „Es war toll.“', a:'It was great.', w:['It were great.','It is great was.','It be great.'] },
-  { t:'mc', q:'Wie sagst du: „Sie waren toll.“ (die Feuerwerke)', a:'They were great.', w:['They was great.','They are great was.','They be great.'] },
-  { t:'mc', q:'Wie sagst du: „Ich bin müde, weil ich spät ins Bett gegangen bin.“', a:'I\'m tired because I went to bed late.', w:['I\'m tired because I go to bed late.','I\'m tired because I goed to bed late.','I\'m tired then I went to bed late.'] },
-  { t:'mc', q:'Wie sagst du: „Ganz liebe Grüße“ am Briefende?', a:'Lots of love', w:['Many loves','Lots from love','Much of loves'] },
-  { t:'mc', q:'Wie sagst du: „Wir haben das Feuerwerk im Park angeschaut.“', a:'We watched the fireworks in the park.', w:['We watch the fireworks in the park.','We watched the fireworks at the park of.','We did watched the fireworks.'] }
+  { t:'mc', q:'Wie sagst du: „Wie geht es dir?“', a:'How are you?', w:['What are you?','How is you?'] },
+  { t:'mc', q:'Wie sagst du: „Danke für deinen Brief.“', a:'Thanks for your letter.', w:['Thanks to your letter.','Thank for your letter.'] },
+  { t:'mc', q:'Wie sagst du: „Bitte schreib bald zurück.“', a:'Please write back soon.', w:['Please write soon back.','Please writes back soon.'] },
+  { t:'mc', q:'Wie sagst du: „Was hast du letzte Woche gemacht?“', a:'What did you do last week?', w:['What did you did last week?','What you did last week?'] },
+  { t:'mc', q:'Wie sagst du: „Es war toll.“', a:'It was great.', w:['It were great.','It be great.'] },
+  { t:'mc', q:'Wie sagst du: „Sie waren toll.“', a:'They were great.', w:['They was great.','They be great.'] },
+  { t:'mc', q:'Wie sagst du: „Ich bin müde, weil ich spät ins Bett gegangen bin.“', a:'I\'m tired because I went to bed late.', w:['I\'m tired because I go to bed late.','I\'m tired because I goed to bed late.'] },
+  { t:'mc', q:'Wie sagst du: „Ganz liebe Grüße“?', a:'Lots of love', w:['Many loves','Lots from love'] }
 ];
-/* Vergangenheit und linking words */
+/* Erzählen: Vergangenheit und linking words */
 const PAST = [
   { t:'type', q:'On Saturday I ____ (play) football.', a:['played'] },
-  { t:'type', q:'We ____ (watch) the fireworks in the park.', a:['watched'] },
-  { t:'type', q:'I ____ (go) to bed late last night.', a:['went'] },
-  { t:'type', q:'In the afternoon we ____ (go) to the park.', a:['went'] },
-  { t:'type', q:'My mum ____ (cook) pasta.', a:['cooked'] },
-  { t:'type', q:'On Sunday we ____ (eat) pizza.', a:['ate'] },
-  { t:'type', q:'It ____ (be) a great weekend.', a:['was'] },
-  { t:'type', q:'They ____ (be) great. (the fireworks)', a:['were'] },
-  { t:'type', q:'I ____ (see) a film with my cousin.', a:['saw'] },
-  { t:'type', q:'We ____ (buy) ice cream.', a:['bought'] },
-  { t:'type', q:'Last weekend I ____ (meet) my friend Lisa.', a:['met'] },
-  { t:'type', q:'I ____ (visit) my grandma.', a:['visited'] },
-  { t:'mc', q:'I\'m tired ____ I went to bed late.', a:'because', w:['then','later','but'], why:'because = weil, es gibt einen Grund an.' },
-  { t:'mc', q:'We watched the fireworks. ____ we went home.', a:'Then', w:['Because','But','Or'], why:'then = dann, es sagt, was danach passierte.' },
-  { t:'mc', q:'First I did my homework. ____ I played football.', a:'Later', w:['Because','Or','But'], why:'later = später.' },
-  { t:'mc', q:'I wanted to go to the party, ____ I was ill.', a:'but', w:['then','later','because'], why:'but = aber, es zeigt einen Gegensatz.' }
-];
-/* Fehlerdetektiv: welche Zeile enthält einen Fehler? */
-const ERR = [
-  { t:'err', lines:['dear Tom','How are you?','Please write back soon.','Best wishes','Anna'], err:0, why:'Dear wird am Anfang großgeschrieben: Dear Tom.' },
-  { t:'err', lines:['Dear Lisa','Last weekend i went to the cinema.','It was great.','Best wishes','Ben'], err:1, why:'I wird immer großgeschrieben.' },
-  { t:'err', lines:['Dear Max','On saturday we played football.','We had a lot of fun.','Love','Jan'], err:1, why:'Wochentage schreibt man groß: Saturday.' },
-  { t:'err', lines:['Dear Sara','Yesterday I goed to the park.','I met my friends there.','Lots of love','Mia'], err:1, why:'go ist unregelmäßig: went.' },
-  { t:'err', lines:['Dear Tom','Thanks for your letter.','What do you did at the weekend?','Best wishes','Anna'], err:2, why:'Frage im Simple Past: What did you do …?' },
-  { t:'err', lines:['Dear Anna','how are you?','I hope you are fine.','Love','Tim'], err:1, why:'Ein Satz beginnt mit einem Großbuchstaben: How are you?' },
-  { t:'err', lines:['Dear Jan','On Sunday we visit my grandma.','It was nice.','Best wishes','Lea'], err:1, why:'Erzählt wird in der Vergangenheit: visited.' },
-  { t:'err', lines:['Dear Tim','We was at the beach.','It was sunny.','Love','Zoe'], err:1, why:'we gehört zu were: We were at the beach.' },
-  { t:'err', lines:['Dear Emma','I\'m happy because I met my friends.','Then we went to the park.','Best wishes','Noah','6th november'], err:5, why:'Monate schreibt man groß: 6th November.' }
+  { t:'type', q:'We ____ (watch) a film.', a:['watched'] },
+  { t:'type', q:'I ____ (go) to the park.', a:['went'] },
+  { t:'type', q:'It ____ (be) great.', a:['was'] },
+  { t:'type', q:'We ____ (eat) pizza.', a:['ate'] },
+  { t:'type', q:'They ____ (be) happy.', a:['were'] },
+  { t:'mc', q:'I\'m tired ____ I went to bed late.', a:'because', w:['then','but'], why:'because = weil' },
+  { t:'mc', q:'We played football. ____ we went home.', a:'Then', w:['Because','But'], why:'then = dann' }
 ];
 /* Schritt 2: Absätze durcheinander */
 const ABSAETZE = [
@@ -264,89 +240,37 @@ const ABSAETZE = [
     'I\'m tired because I went to bed late last night. It was Guy Fawkes Day and we watched the fireworks in the park. They were great.',
     'What did you do last week? Did you go to a party too?',
     'Please write back soon.',
-    'Best wishes / Mia' ] },
-  { title:'Der Brief von Ben', lines:[
-    '3 Green Street, Leeds LS1 4AB / 8th December',
-    'Dear Lisa / Thanks for your letter. How are you?',
-    'On Saturday I played football with my brother. After that we watched a film at home. It was fun!',
-    'What did you do at the weekend? Did you play football too?',
-    'Please write back soon.',
-    'Love / Ben' ] }
+    'Best wishes / Mia' ] }
 ];
-/* Schritt 3: Lückenbriefe. Zeilen: {r:rechts, p:[Text oder {g:Lösung}]} */
+/* Schritt 3: Lückenbriefe */
 const CLOZE = [
-  { title:'Der Brief von Mia', bank:['Dear','How','because','went','watched','were','did','back','Best wishes'], lines:[
+  { title:'Der Brief von Mia', bank:['Dear','How','because','went','back','Best wishes'], lines:[
     { r:1, p:['5 Hoe Lane'] }, { r:1, p:['Plymouth PL4 7AA'] }, { r:1, p:['6th November'] },
     { p:[{g:'Dear'}, ' Maike'] },
     { p:[{g:'How'}, ' are you?'] },
-    { p:['I\'m tired ', {g:'because'}, ' I ', {g:'went'}, ' to bed late last night. It was Guy Fawkes Day and we ', {g:'watched'}, ' the fireworks in the park. They ', {g:'were'}, ' great.'] },
-    { p:['What ', {g:'did'}, ' you do last week? Did you go to a party too?'] },
+    { p:['I\'m tired ', {g:'because'}, ' I ', {g:'went'}, ' to bed late last night.'] },
+    { p:['What did you do last week?'] },
     { p:['Please write ', {g:'back'}, ' soon.'] },
     { p:[{g:'Best wishes'}] }, { p:['Mia'] } ] },
-  { title:'Der Brief von Ben', bank:['Dear','for','played','After that','watched','was','did','Love'], lines:[
+  { title:'Der Brief von Ben', bank:['Dear','played','Then','was','Love'], lines:[
     { r:1, p:['3 Green Street'] }, { r:1, p:['Leeds LS1 4AB'] }, { r:1, p:['8th December'] },
     { p:[{g:'Dear'}, ' Lisa'] },
-    { p:['Thanks ', {g:'for'}, ' your letter. I\'m happy to hear from you.'] },
-    { p:['On Saturday I ', {g:'played'}, ' football with my brother. ', {g:'After that'}, ' we ', {g:'watched'}, ' a film at home. It ', {g:'was'}, ' fun!'] },
-    { p:['What ', {g:'did'}, ' you do at the weekend?'] },
+    { p:['How are you?'] },
+    { p:['On Saturday I ', {g:'played'}, ' football. ', {g:'Then'}, ' we watched a film. It ', {g:'was'}, ' fun!'] },
+    { p:['What did you do at the weekend?'] },
     { p:['Please write back soon.'] },
     { p:[{g:'Love'}] }, { p:['Ben'] } ] }
 ];
 /* Schritt 4: vorgegebene Aktivitäten */
 const ACTS = [
   { id:'a', title:'Fußball und Oma',
-    sat:{ de:'mit deinem Bruder Fußball spielen', en:'play football with my brother', base:'play', past:'played' },
+    sat:{ de:'Fußball spielen', en:'play football', base:'play', past:'played' },
     sun:{ de:'deine Oma besuchen', en:'visit my grandma', base:'visit', past:'visited' },
-    qs:['What did you do at the weekend?', 'Did you play football too?', 'How is your grandma?'] },
+    qs:['What did you do at the weekend?', 'Did you play football too?'] },
   { id:'b', title:'Einkaufen und Film',
-    sat:{ de:'mit deiner Mama einkaufen gehen', en:'go shopping with my mum', base:'go', past:'went' },
-    sun:{ de:'mit deiner Cousine einen Film schauen', en:'watch a film with my cousin', base:'watch', past:'watched' },
-    qs:['What did you do last week?', 'Did you go shopping too?', 'What films do you like?'] },
-  { id:'c', title:'Schwimmen und Pizza',
-    sat:{ de:'schwimmen gehen', en:'go swimming', base:'go', past:'went' },
-    sun:{ de:'mit deiner Familie Pizza essen', en:'eat pizza with my family', base:'eat', past:'ate' },
-    qs:['What did you do at the weekend?', 'Did you go swimming too?', 'What is your favourite food?'] },
-  { id:'d', title:'Party und Spiele',
-    sat:{ de:'auf eine Party gehen', en:'go to a party', base:'go', past:'went' },
-    sun:{ de:'mit Freunden Brettspiele spielen', en:'play board games with my friends', base:'play', past:'played' },
-    qs:['Did you go to a party too?', 'What did you do on Sunday?', 'What games do you like?'] }
-];
-/* Ordnen: Brief-Puzzle */
-const PUZZLE = [
-  { title:'Der Wochenend-Brief', lines:[
-    '12 Park Road, Bath BA1 2XY',
-    '21st December',
-    'Dear Tom',
-    'How are you? I hope you are fine.',
-    'Last weekend I went to Munich with my family.',
-    'In the afternoon we visited a museum.',
-    'In the evening we ate pizza. It was great!',
-    'What did you do at the weekend?',
-    'Please write back soon.',
-    'Best wishes',
-    'Anna' ] },
-  { title:'Der Fußball-Brief', lines:[
-    '3 Green Street, Leeds LS1 4AB',
-    '8th December',
-    'Dear Lisa',
-    'Thanks for your letter. I\'m happy to hear from you.',
-    'On Saturday I played football with my brother.',
-    'After that we watched a film at home.',
-    'It was fun! Did you play football too?',
-    'Please write back soon.',
-    'Love',
-    'Ben' ] },
-  { title:'Der Weihnachts-Brief', lines:[
-    '7 Castle Hill, York YO1 7HH',
-    '28th December',
-    'Dear Emma',
-    'How are you? I hope you had a nice Christmas.',
-    'First we visited my grandma. Then we cooked dinner and played games.',
-    'On Christmas Eve we ate a big dinner. It was great!',
-    'What did you do at Christmas?',
-    'Please write back soon.',
-    'Lots of love',
-    'Noah' ] }
+    sat:{ de:'einkaufen gehen', en:'go shopping', base:'go', past:'went' },
+    sun:{ de:'einen Film schauen', en:'watch a film', base:'watch', past:'watched' },
+    qs:['What did you do at the weekend?', 'Did you go shopping too?'] }
 ];
 
 /* ================= Quiz-Baustein (Auswahl, Eintippen, Fehlerzeile) ================= */
@@ -494,8 +418,8 @@ function order(sets, cfg){
       el('div', { class:'card result center' },
         el('h1', {}, 'Geschafft!'),
         el('div', { class:'stars' }, firstTry === sets.length ? '⭐⭐⭐' : firstTry > 0 ? '⭐⭐' : '⭐'),
-        el('p', { class:'q' }, firstTry + ' von ' + sets.length + ' Briefen gleich beim ersten Mal richtig'),
-        el('p', {}, firstTry === sets.length ? 'Super, du kennst den Aufbau!' : 'Gut gemacht! Trainiere gern noch einmal.')),
+        el('p', { class:'q' }, firstTry === sets.length ? 'Gleich beim ersten Mal richtig!' : 'Gut gemacht!'),
+        el('p', {}, 'Jetzt kennst du die Teile eines Briefes.')),
       el('div', { class:'actions' },
         cfg.next ? el('a', { class:'btn', href:'#/s/' + cfg.next }, 'Weiter: ' + STATIONS[cfg.next].title) : null,
         el('button', { class:cfg.next ? 'btn sec' : 'btn', type:'button', onclick:() => cfg.again() }, 'Nochmal trainieren'),
@@ -504,102 +428,48 @@ function order(sets, cfg){
   start();
 }
 
-/* ================= Schreibwerkstatt ================= */
-function workshop(){
-  const ta = el('textarea', { 'aria-label':'Dein Brief', placeholder:'Schreibe hier deinen Brief …' });
-  const counter = el('div', { class:'hint' }, '0 Wörter');
-  const upd = () => { const n = (ta.value.trim().match(/\S+/g) || []).length; counter.textContent = n + (n === 1 ? ' Wort' : ' Wörter'); };
-  ta.addEventListener('input', upd);
-  const ins = t => {
-    const s = ta.selectionStart == null ? ta.value.length : ta.selectionStart, e = ta.selectionEnd == null ? s : ta.selectionEnd;
-    ta.value = ta.value.slice(0, s) + t + ta.value.slice(e);
-    ta.focus(); ta.selectionStart = ta.selectionEnd = s + t.length; upd();
-  };
-  const bank = (title, arr) => [el('h3', {}, title), el('div', { class:'chips' }, arr.map(t => el('button', { class:'chip', type:'button', onclick:() => ins(t.endsWith('\n') ? t : t + ' ') }, t.trim())))];
-  const checks = [
-    'Adresse und Datum stehen rechts oben (im Heft). Ich habe mir eine Adresse ausgedacht.',
-    'Meine Anrede: Dear … oder Hi …!',
-    'Ich habe gefragt, wie es meinem Freund geht (How are you?).',
-    'Ich habe erzählt, was passiert ist, in der Vergangenheit (I went, I watched …).',
-    'Ich habe linking words benutzt (because, then, later …).',
-    'Ich habe gefragt, was mein Freund gemacht hat (What did you do …?).',
-    'Ich habe um Antwort gebeten (Please write back soon.).',
-    'Schluss: freundlicher Gruß (Best wishes, Love …) und mein Name.',
-    'I, Wochentage und Monate sind großgeschrieben.'
-  ];
-  const copyBtn = el('button', { class:'btn sec', type:'button', onclick:async () => {
-    try { await navigator.clipboard.writeText(ta.value); copyBtn.textContent = 'Kopiert ✓'; }
-    catch (e) { ta.select(); document.execCommand && document.execCommand('copy'); copyBtn.textContent = 'Kopiert ✓'; }
-    setTimeout(() => copyBtn.textContent = 'Text kopieren', 1800);
-  } }, 'Text kopieren');
-  show(
-    el('a', { class:'back', href:'#/s/werkstatt' }, '← Schreibwerkstatt'),
-    el('h1', {}, '✍️ Dein Brief an einen Freund'),
-    el('p', { class:'hint' }, 'Tippe auf die Bausteine, sie werden in deinen Brief eingefügt. Schreibe keine echte Adresse und keinen Nachnamen hinein, erfinde sie. Dein Text wird nicht gespeichert und nicht gesendet.'),
-    el('div', { class:'card' },
-      el('div', { class:'actions', style:'margin-top:0' },
-        el('button', { class:'btn sec', type:'button', onclick:() => {
-          if (ta.value.trim() && !confirm('Dein Text wird ersetzt. Weitermachen?')) return;
-          ta.value = '[Adresse ausdenken]\n[Datum, z. B. 6th November]\n\nDear \nHow are you?\n\n[Erzähle: Was ist passiert? Vergangenheit!]\n\n[Frage deinen Freund]\nPlease write back soon.\n\nBest wishes\n[Dein Vorname]';
-          upd();
-        } }, 'Briefgerüst einfügen')),
-      bank('Anrede und Einstieg', ['Dear ', 'Hi ', 'How are you?', 'I hope you are fine.', 'Thanks for your letter.', 'I\'m happy to hear from you.']),
-      bank('Zeit', ['Last weekend I', 'On Saturday I', 'On Sunday we', 'In the morning', 'In the afternoon', 'In the evening', 'Yesterday I', 'Last week we']),
-      bank('Linking words', ['because', 'then', 'later', 'after that', 'first', 'but', 'and']),
-      bank('Verben (Vergangenheit)', ['went', 'played', 'watched', 'visited', 'helped', 'cooked', 'saw', 'ate', 'met', 'had', 'bought', 'was', 'were']),
-      bank('Fragen an deinen Freund', ['What did you do last week?', 'What did you do at the weekend?', 'Did you go to a party too?', 'How was your weekend?']),
-      bank('Schluss', ['Please write back soon.', 'Best wishes\n', 'Love\n', 'Lots of love\n'])),
-    ta, counter,
-    el('div', { class:'card check' }, el('h2', {}, 'Meine Checkliste'), checks.map(c => el('label', {}, el('input', { type:'checkbox' }), el('span', {}, c)))),
-    el('div', { class:'actions' }, copyBtn,
-      el('button', { class:'btn', type:'button', onclick:() => { $('#printArea').textContent = ta.value; window.print(); } }, 'Drucken')));
-}
-
 /* ================= Mini-Probe ================= */
 function probeItems(){
   const pick = (a, n) => shuffle(a).slice(0, n);
-  return shuffle([
-    ...pick(ANREDE, 3), ...pick(PHRASES, 3),
-    ...pick(PAST.filter(x => x.t === 'type'), 2), ...pick(PAST.filter(x => x.t === 'mc'), 1),
-    ...pick(ERR, 1)
-  ]);
+  return shuffle([...pick(ANREDE, 3), ...pick(PHRASES, 3), ...pick(PAST.filter(x => x.t === 'type'), 2)]);
 }
+const ACT_ICO = { a:['⚽', '👵'], b:['🛍️', '🎬'] };
 
 /* ================= Schritt 1: Beispielbrief ================= */
 const BSP = [
-  { cls:'c1', right:true, lines:['5 Hoe Lane', 'Plymouth PL4 7AA', '6th November'], title:'Teil 1: Adresse und Datum',
-    text:'Rechts oben steht die Adresse, darunter das Datum. Du darfst dir eine Adresse ausdenken.' },
-  { cls:'c2', lines:['Dear Maike', 'How are you?'], title:'Teil 2: Persönliche Anrede',
-    text:'Du beginnst persönlich: Dear Maike oder Hi Max! Gleich danach fragst du, wie es deinem Freund oder deiner Freundin geht: How are you?' },
-  { cls:'c3', lines:['I\'m tired because I went to bed late last night. It was Guy Fawkes Day and we watched the fireworks in the park. They were great.'], title:'Teil 3: Erzählen',
-    text:'Hier erzählst du, was passiert ist. Das war schon vorbei, deshalb steht die Vergangenheit: went, watched, were. Mit linking words wie because (weil) verbindest du Sätze. Guy Fawkes Day ist ein englisches Fest am 5. November mit Feuerwerk.' },
-  { cls:'c3', lines:['What did you do last week? Did you go to a party too?'], title:'Teil 3: Frage an den Freund',
-    text:'Du fragst, was bei deinem Freund oder deiner Freundin passiert ist: What did you do …? Did you …?' },
-  { cls:'c4', lines:['Please write back soon.'], title:'Teil 4: Bitte um Antwort',
+  { cls:'c1', ico:'🏠', right:true, lines:['5 Hoe Lane', 'Plymouth PL4 7AA', '6th November'], title:'Teil 1: Adresse und Datum',
+    text:'Rechts oben steht deine Adresse. Darunter steht das Datum.' },
+  { cls:'c2', ico:'👋', lines:['Dear Maike', 'How are you?'], title:'Teil 2: Anrede',
+    text:'Du beginnst mit Dear und dem Namen. Dann fragst du: How are you? (Wie geht es dir?)' },
+  { cls:'c3', ico:'💬', lines:['I\'m tired because I went to bed late last night. It was Guy Fawkes Day and we watched the fireworks in the park. They were great.'], title:'Teil 3: Erzählen',
+    text:'Du erzählst, was passiert ist. Es ist schon vorbei: went, watched, were. Mit because (weil) verbindest du Sätze.' },
+  { cls:'c3', ico:'❓', lines:['What did you do last week? Did you go to a party too?'], title:'Teil 3: Frage',
+    text:'Du fragst deinen Freund: Was hast du gemacht? What did you do …?' },
+  { cls:'c4', ico:'📬', lines:['Please write back soon.'], title:'Teil 4: Bitte um Antwort',
     text:'Please write back soon. heißt: Bitte schreib bald zurück.' },
-  { cls:'c4', lines:['Best wishes', 'Mia'], title:'Teil 4: Persönlicher Schluss',
-    text:'Ein freundlicher Gruß: Best wishes, Love oder Lots of love. Darunter steht dein Name.' }
+  { cls:'c4', ico:'💙', lines:['Best wishes', 'Mia'], title:'Teil 4: Gruß und Name',
+    text:'Ein netter Gruß und dein Name.' }
 ];
 function beispiel(){
-  const expl = el('div', { class:'expl', 'aria-live':'polite' }, 'Tippe auf einen Teil des Briefes. Dann siehst du, wofür er da ist.');
+  const expl = el('div', { class:'expl', 'aria-live':'polite' }, 'Tippe auf einen Teil des Briefes.');
   const seen = new Set(); const cnt = el('p', { class:'hint' }, '0 von 6 Teilen angeschaut');
   const blocks = BSP.map((b, k) => {
     const btn = el('button', { class:'blk ' + b.cls + (b.right ? ' right' : ''), type:'button', onclick:() => {
       blocks.forEach(x => x.classList.remove('on')); btn.classList.add('on');
-      expl.replaceChildren(el('b', {}, b.title), el('br'), b.text);
+      expl.replaceChildren(el('b', {}, b.ico + ' ' + b.title), el('br'), b.text);
       seen.add(k); cnt.textContent = seen.size + ' von 6 Teilen angeschaut';
-    } }, b.lines.map((l, i) => [i ? el('br') : null, l]));
+    } }, el('span', { class:'bi' }, b.ico), el('span', { class:'bt' }, b.lines.map((l, i) => [i ? el('br') : null, l])));
     return btn;
   });
-  const vocab = [['tired','müde'],['because','weil'],['to go to bed','ins Bett gehen'],['late','spät'],['last night','gestern Nacht'],['fireworks','Feuerwerk'],['great','toll'],['last week','letzte Woche'],['write back','zurückschreiben'],['soon','bald'],['Best wishes','viele Grüße']];
+  const vocab = [['tired', 'müde'], ['because', 'weil'], ['late', 'spät'], ['fireworks', 'Feuerwerk'], ['great', 'toll'], ['write back', 'zurückschreiben'], ['Guy Fawkes Day', 'Fest mit Feuerwerk']];
   show(
     el('a', { class:'back', href:'#/' }, '← Startseite'),
     el('h1', {}, '1 · Der Beispielbrief'),
-    el('p', {}, 'So sieht ein Brief an einen Freund oder eine Freundin aus. Lies ihn durch und tippe auf jeden Teil.'),
+    el('p', {}, 'Das ist ein Brief aus dem Buch. Tippe auf jeden Teil.'),
     el('div', { class:'paper' }, blocks), cnt, expl,
-    el('div', { class:'card' }, el('h2', {}, 'Wörter aus dem Brief'),
+    el('div', { class:'card' }, el('h2', {}, 'Neue Wörter'),
       el('div', { class:'words' }, vocab.map(v => el('div', {}, el('b', {}, v[0]), ' = ' + v[1])))),
-    el('div', { class:'actions' }, el('a', { class:'btn', href:'#/s/durcheinander' }, 'Weiter zu Schritt 2: Der Brief ist durcheinander')));
+    el('div', { class:'actions' }, el('a', { class:'btn', href:'#/s/durcheinander' }, 'Weiter zu Schritt 2')));
 }
 
 /* ================= Schritt 3: Lückenbrief ================= */
@@ -621,10 +491,10 @@ function cloze(sets, cfg){
       if (all){
         if (!tried) firstTry++;
         sels.forEach(o => o.s.disabled = true); chk.hidden = true;
-        fb.className = 'fb ok'; fb.textContent = 'Richtig! Alle Wörter sitzen.';
-        actions.append(el('button', { class:'btn', type:'button', onclick:() => { si++; si < sets.length ? start() : finish(); } }, si + 1 < sets.length ? 'Nächster Brief' : 'Ergebnis'));
+        fb.className = 'fb ok'; fb.textContent = 'Richtig! 🎉';
+        actions.append(el('button', { class:'btn', type:'button', onclick:() => { si++; si < sets.length ? start() : finish(); } }, si + 1 < sets.length ? 'Nächster Brief' : 'Fertig'));
       } else {
-        tried = true; fb.className = 'fb bad'; fb.textContent = 'Noch nicht ganz. Rot markierte Lücken stimmen noch nicht.';
+        tried = true; fb.className = 'fb bad'; fb.textContent = 'Noch nicht ganz. Rote Lücken stimmen noch nicht.';
       }
     } }, 'Prüfen');
     actions.append(chk);
@@ -632,8 +502,8 @@ function cloze(sets, cfg){
       el('a', { class:'back', href:'#/s/' + cfg.id }, '← ' + cfg.title),
       el('div', { class:'hint' }, 'Brief ' + (si + 1) + ' von ' + sets.length),
       el('div', { class:'bar' }, el('i', { style:'width:' + (si / sets.length * 100) + '%' })),
-      el('h2', {}, set.title),
-      el('p', {}, 'In diesem Brief fehlen wichtige Wörter. Wähle für jede Lücke das passende Wort aus der Wortkiste.'),
+      el('h2', {}, '✉️ ' + set.title),
+      el('p', {}, 'Wähle für jede Lücke ein Wort aus der Wortkiste.'),
       el('div', { class:'bankbox' }, bank.map(w => el('span', {}, w))),
       paper, fb, actions);
   }
@@ -644,10 +514,9 @@ function cloze(sets, cfg){
       el('div', { class:'card result center' },
         el('h1', {}, 'Geschafft!'),
         el('div', { class:'stars' }, firstTry === sets.length ? '⭐⭐⭐' : firstTry > 0 ? '⭐⭐' : '⭐'),
-        el('p', { class:'q' }, firstTry + ' von ' + sets.length + ' Briefen gleich beim ersten Mal richtig'),
-        el('p', {}, 'Jetzt bist du bereit, einen eigenen Brief zu schreiben.')),
+        el('p', {}, 'Jetzt schreibst du einen eigenen Brief.')),
       el('div', { class:'actions' },
-        el('a', { class:'btn', href:'#/s/' + cfg.next }, 'Weiter: ' + STATIONS[cfg.next].title),
+        el('a', { class:'btn', href:'#/s/' + cfg.next }, 'Weiter zu Schritt 4'),
         el('button', { class:'btn sec', type:'button', onclick:() => cfg.again() }, 'Nochmal trainieren')));
   }
   start();
@@ -655,22 +524,22 @@ function cloze(sets, cfg){
 
 /* ================= Schritt 4: eigenen Brief geführt schreiben ================= */
 function wizard(){
-  const S = { set:null, a1:'', a2:'', date:'', greet:'Dear', name:'', hope:true, s1:'', s2:'', s3:'', q:'', close:'Best wishes', me:'', text:'' };
+  const S = { set:null, a1:'', date:'', greet:'Dear', name:'', s1:'', s2:'', q:'', close:'Best wishes', me:'' };
   const LAST = 6; let step = 0;
   const bind = (inp, key, after) => { inp.value = S[key]; inp.addEventListener('input', () => { S[key] = inp.value; if (after) after(); }); return inp; };
   const field = (label, key, ph, after) => [el('label', { class:'lab' }, label), bind(el('input', { type:'text', placeholder:ph || '', autocomplete:'off', spellcheck:'false' }), key, after)];
-  const radios = (key, opts, after) => {
+  const radios = (key, opts) => {
     const box = el('div', { class:'radios', role:'group' });
     const paint = () => [...box.children].forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === S[key])));
-    opts.forEach(o => box.append(el('button', { class:'chip', type:'button', 'data-v':o, onclick:() => { S[key] = o; paint(); if (after) after(); } }, o)));
+    opts.forEach(o => box.append(el('button', { class:'chip', type:'button', 'data-v':o, onclick:() => { S[key] = o; paint(); } }, o)));
     paint(); return box;
   };
   const chips = (arr, fn) => el('div', { class:'chips' }, arr.map(t => el('button', { class:'chip', type:'button', onclick:() => fn(t) }, t)));
   function build(){
     const t = [];
-    if (S.a1 || S.a2 || S.date) t.push([S.a1, S.a2, S.date].filter(Boolean).join('\n'));
-    t.push(S.greet + ' ' + (S.name.trim() || '…') + (S.greet === 'Hi' ? '!' : '') + '\nHow are you?' + (S.hope ? ' I hope you are fine.' : ''));
-    const body = [S.s1, S.s2, S.s3].map(x => x.trim()).filter(Boolean).join(' ');
+    if (S.a1 || S.date) t.push([S.a1, S.date].filter(Boolean).join('\n'));
+    t.push(S.greet + ' ' + (S.name.trim() || '…') + (S.greet === 'Hi' ? '!' : '') + '\nHow are you?');
+    const body = [S.s1, S.s2].map(x => x.trim()).filter(Boolean).join(' ');
     if (body) t.push(body);
     t.push((S.q.trim() ? S.q.trim() + '\n' : '') + 'Please write back soon.');
     t.push(S.close + '\n' + (S.me.trim() || '…'));
@@ -678,74 +547,64 @@ function wizard(){
   }
   function draw(){
     const head = [
-      el('a', { class:'back', href:'#/s/schreiben' }, '← Tipps zum Schreiben'),
+      el('a', { class:'back', href:'#/s/schreiben' }, '← Zurück zu den Tipps'),
       el('div', { class:'hint' }, 'Schritt ' + (step + 1) + ' von ' + (LAST + 1)),
       el('div', { class:'bar' }, el('i', { style:'width:' + (step / (LAST + 1) * 100) + '%' }))
     ];
     let body = [], canNext = true;
     if (step === 0){
       canNext = !!S.set;
-      body = [el('h2', {}, 'Was hast du am Wochenende gemacht?'),
-        el('p', {}, 'Du bekommst zwei Aktivitäten vorgegeben. Wähle ein Wochenende aus:'),
+      body = [el('h2', {}, '🗓️ Dein Wochenende'),
+        el('p', {}, 'Wähle zwei Aktivitäten. Darüber schreibst du.'),
         el('div', { class:'setcards' }, ACTS.map(a => el('button', { class:'setcard', type:'button', 'aria-pressed':String(S.set === a), onclick:() => {
-          S.set = a; S.s1 = 'On Saturday I '; S.s2 = 'On Sunday I '; S.s3 = 'It was '; S.q = ''; draw();
-        } }, el('b', {}, a.title), el('br'), 'Samstag: ' + a.sat.de, el('br'), 'Sonntag: ' + a.sun.de)))];
+          S.set = a; S.s1 = 'On Saturday I '; S.s2 = 'On Sunday I '; S.q = ''; draw();
+        } }, el('span', { class:'bigico' }, ACT_ICO[a.id][0] + ' ' + ACT_ICO[a.id][1]), el('br'), 'Samstag: ' + a.sat.de, el('br'), 'Sonntag: ' + a.sun.de)))];
     } else if (step === 1){
-      body = [el('h2', {}, 'Teil 1: Adresse und Datum'),
-        el('p', {}, 'Im Heft stehen die beiden Teile rechts oben. Erfinde eine Adresse, schreibe nicht deine echte!'),
-        field('Straße und Hausnummer', 'a1', 'z. B. 5 Hoe Lane'),
-        field('Stadt und Postleitzahl', 'a2', 'z. B. Plymouth PL4 7AA'),
+      body = [el('h2', {}, '🏠 Teil 1: Adresse und Datum'),
+        el('p', {}, 'Denke dir eine Adresse aus. Schreibe nicht deine echte!'),
+        field('Adresse', 'a1', 'z. B. 5 Hoe Lane, Plymouth'),
         field('Datum', 'date', 'z. B. 21st December'),
-        el('p', { class:'hint' }, 'Beim Datum steht 1st, 2nd, 3rd, 4th … Der Monat wird großgeschrieben.')];
+        el('p', { class:'hint' }, 'Im Heft schreibst du beides rechts oben.')];
     } else if (step === 2){
-      const prev = el('div', { class:'given en' });
-      const upd = () => { prev.textContent = S.greet + ' ' + (S.name.trim() || '…') + (S.greet === 'Hi' ? '!' : '') + '  –  How are you?' + (S.hope ? ' I hope you are fine.' : ''); };
-      body = [el('h2', {}, 'Teil 2: Persönliche Anrede'),
-        el('p', {}, 'Wie willst du deinen Freund oder deine Freundin anreden?'), radios('greet', ['Dear', 'Hi'], upd),
-        field('Vorname (ausgedacht)', 'name', 'z. B. Tom', upd),
-        el('div', { class:'check' }, el('label', {}, el('input', { type:'checkbox', checked:S.hope, onchange:e => { S.hope = e.target.checked; upd(); } }), el('span', {}, 'Ich möchte „I hope you are fine.“ dazuschreiben'))),
-        el('p', { class:'hint' }, 'Danach fragst du immer, wie es deinem Freund geht: How are you?'), prev];
-      upd();
+      body = [el('h2', {}, '👋 Teil 2: Anrede'),
+        el('p', {}, 'Wie fängst du an?'), radios('greet', ['Dear', 'Hi']),
+        field('Name deines Freundes (ausgedacht)', 'name', 'z. B. Tom'),
+        el('p', { class:'hint' }, 'Danach schreibst du: How are you?')];
     } else if (step === 3){
-      const a = S.set;
-      body = [el('h2', {}, 'Teil 3: Erzählen, was passiert ist'),
-        el('div', { class:'given' }, el('b', {}, 'Deine Aktivitäten'), el('br'),
-          'Samstag: ' + a.sat.de + ' → ', el('span', { class:'en' }, a.sat.en), el('br'),
-          'Sonntag: ' + a.sun.de + ' → ', el('span', { class:'en' }, a.sun.en)),
-        el('p', {}, 'Das war schon vorbei, also brauchst du die Vergangenheit: ',
-          el('span', { class:'en' }, a.sat.base + ' → ' + a.sat.past), ' und ', el('span', { class:'en' }, a.sun.base + ' → ' + a.sun.past)),
-        field('Samstag: Schreibe einen ganzen Satz', 's1', 'On Saturday I …'),
-        field('Sonntag: Schreibe einen ganzen Satz', 's2', 'On Sunday I …'),
-        el('p', { class:'hint' }, 'Mit then, after that oder later verbindest du die Sätze. Mit because kannst du sagen, warum etwas so war.'),
-        field('Wie war es?', 's3', 'It was …'),
-        chips(['It was great.', 'It was fun.', 'It was boring.', 'It was a good weekend.'], t => { S.s3 = t; draw(); })];
+      const a = S.set, ic = ACT_ICO[a.id];
+      body = [el('h2', {}, '💬 Teil 3: Erzählen'),
+        el('div', { class:'given' },
+          ic[0] + ' Samstag: ' + a.sat.de + ' → ', el('span', { class:'en' }, a.sat.en), el('br'),
+          ic[1] + ' Sonntag: ' + a.sun.de + ' → ', el('span', { class:'en' }, a.sun.en)),
+        el('p', {}, 'Es ist schon vorbei. Schreibe so: ', el('span', { class:'en' }, a.sat.base + ' → ' + a.sat.past + ' · ' + a.sun.base + ' → ' + a.sun.past)),
+        field('Samstag: ein ganzer Satz', 's1', 'On Saturday I …'),
+        field('Sonntag: ein ganzer Satz', 's2', 'On Sunday I …'),
+        el('p', { class:'hint' }, 'Tipp: Mit Then (dann) oder because (weil) wird dein Text besser.')];
     } else if (step === 4){
-      const qs = [...new Set([...S.set.qs, 'What did you do last week?', 'How was your weekend?'])];
-      body = [el('h2', {}, 'Teil 3: Frage an deinen Freund'),
-        el('p', {}, 'Du fragst, was bei deinem Freund oder deiner Freundin passiert ist. Tippe auf eine Idee oder schreibe selbst eine Frage:'),
-        chips(qs, t => { S.q = t; draw(); }),
+      body = [el('h2', {}, '❓ Teil 3: Frage'),
+        el('p', {}, 'Frage deinen Freund. Tippe auf eine Idee:'),
+        chips(S.set.qs, t => { S.q = t; draw(); }),
         field('Deine Frage', 'q', 'What did you do …?')];
     } else if (step === 5){
-      body = [el('h2', {}, 'Teil 4: Persönlicher Schluss'),
-        el('p', {}, 'Vor dem Gruß steht immer: Please write back soon.'),
-        el('p', {}, 'Welchen Gruß möchtest du schreiben?'), radios('close', ['Best wishes', 'Love', 'Lots of love']),
+      body = [el('h2', {}, '💙 Teil 4: Gruß und Name'),
+        el('p', {}, 'Davor steht immer: Please write back soon.'),
+        el('p', {}, 'Welchen Gruß möchtest du?'), radios('close', ['Best wishes', 'Love', 'Lots of love']),
         field('Dein Vorname', 'me', 'z. B. Anna')];
     } else {
-      S.text = build();
-      const ta = el('textarea', { 'aria-label':'Dein Brief' }); ta.value = S.text; ta.addEventListener('input', () => S.text = ta.value);
-      const cks = ['Adresse und Datum stehen rechts oben (im Heft).', 'Anrede mit Dear oder Hi und How are you?', 'Ich habe in der Vergangenheit erzählt (went, played, watched …).', 'Ich habe because, then, after that oder later benutzt.', 'Ich habe eine Frage an meinen Freund gestellt.', 'Please write back soon., Gruß und Name stehen am Ende.', 'I, Wochentage und Monate sind großgeschrieben.'];
+      const ta = el('textarea', { 'aria-label':'Dein Brief' }); ta.value = build();
+      const cks = ['Adresse und Datum (im Heft rechts oben)', 'Dear … und How are you?', 'Ich habe erzählt, was passiert ist (went, played …).', 'Ich habe eine Frage gestellt.', 'Please write back soon., Gruß und Name'];
       const copyBtn = el('button', { class:'btn sec', type:'button', onclick:async () => {
         try { await navigator.clipboard.writeText(ta.value); } catch (e) { ta.select(); document.execCommand && document.execCommand('copy'); }
         copyBtn.textContent = 'Kopiert ✓'; setTimeout(() => copyBtn.textContent = 'Text kopieren', 1800);
       } }, 'Text kopieren');
       body = [el('h2', {}, '🎉 Dein Brief ist fertig!'),
-        el('p', { class:'hint' }, 'Lies ihn noch einmal durch. Du darfst ihn hier verbessern. Im Heft schreibst du Adresse und Datum rechts oben.'),
+        el('p', { class:'hint' }, 'Lies ihn noch einmal. Du darfst ihn hier verbessern.'),
         ta,
         el('div', { class:'card check' }, el('h2', {}, 'Checkliste'), cks.map(c => el('label', {}, el('input', { type:'checkbox' }), el('span', {}, c)))),
         el('div', { class:'actions' }, copyBtn,
-          el('button', { class:'btn', type:'button', onclick:() => { const d = $('#printArea'); d.replaceChildren(el('div', { class:'prewrap' }, ta.value)); window.print(); } }, 'Drucken'),
-          el('button', { class:'btn sec', type:'button', onclick:() => { if (confirm('Einen neuen Brief mit anderen Aktivitäten beginnen? Dein jetziger Text geht verloren.')){ Object.assign(S, { set:null, a1:'', a2:'', date:'', name:'', s1:'', s2:'', s3:'', q:'', me:'', text:'' }); step = 0; draw(); } } }, 'Neuer Brief')),
-        el('p', {}, el('a', { href:'#/s/arbeitsblatt' }, 'Weiter zu Schritt 5: Arbeitsblatt zum Drucken'))];
+          el('button', { class:'btn', type:'button', onclick:() => { $('#printArea').replaceChildren(el('div', { class:'prewrap' }, ta.value)); window.print(); } }, 'Drucken'),
+          el('button', { class:'btn sec', type:'button', onclick:() => { if (confirm('Neuen Brief beginnen? Dein Text geht verloren.')){ Object.assign(S, { set:null, a1:'', date:'', name:'', s1:'', s2:'', q:'', me:'' }); step = 0; draw(); } } }, 'Neuer Brief')),
+        el('p', {}, el('a', { href:'#/s/arbeitsblatt' }, 'Weiter zu Schritt 5: Arbeitsblatt'))];
     }
     const navs = el('div', { class:'actions' },
       step > 0 ? el('button', { class:'btn sec', type:'button', onclick:() => { step--; draw(); } }, '← Zurück') : null,
@@ -758,72 +617,62 @@ function wizard(){
 /* ================= Schritt 5: Arbeitsblatt ================= */
 function wsHTML(){
   const lines = n => '<div class="wl"></div>'.repeat(n);
-  const letter = (no, sat, sun, qs) =>
-    '<h2>Brief ' + no + '</h2>'
-    + '<div class="box"><b>Dein Wochenende:</b><br>Samstag: ' + sat + '<br>Sonntag: ' + sun + '<br><b>Ideen für deine Frage:</b> ' + qs + '</div>'
-    + '<div class="lbl">1 Adresse und Datum (rechts oben, ausgedacht)</div>' + lines(3)
-    + '<div class="lbl">2 Anrede und „How are you?“</div>' + lines(2)
-    + '<div class="lbl">3 Erzählen: Samstag, Sonntag, wie war es? (Vergangenheit und linking words)</div>' + lines(5)
-    + '<div class="lbl">4 Frage an deinen Freund oder deine Freundin</div>' + lines(2)
-    + '<div class="lbl">5 Please write back soon. – Gruß – Name</div>' + lines(3);
+  const letter = (no, sat, sun, q) =>
+    '<h2>✉️ Brief ' + no + '</h2>'
+    + '<div class="box"><b>Dein Wochenende:</b><br>' + sat + '<br>' + sun + '<br><b>Frage-Idee:</b> ' + q + '</div>'
+    + '<div class="lbl">🏠 1 Adresse und Datum (rechts oben)</div>' + lines(2)
+    + '<div class="lbl">👋 2 Anrede und How are you?</div>' + lines(2)
+    + '<div class="lbl">💬 3 Erzählen: Samstag und Sonntag</div>' + lines(4)
+    + '<div class="lbl">❓ 4 Frage an deinen Freund</div>' + lines(1)
+    + '<div class="lbl">💙 5 Please write back soon. – Gruß – Name</div>' + lines(3);
   return '<div class="ws">'
     + '<h1>Englisch · Einen Brief schreiben</h1><p>Name: ______________________ &nbsp; Datum: ______________</p>'
-    + '<div class="box small"><b>Das Schema</b><br>1 Adresse und Datum (rechts oben) · 2 Anrede (Dear … / Hi …!) und How are you? · 3 Erzählen in der Vergangenheit, mit linking words, und eine Frage an den Freund · 4 Please write back soon. + Gruß (Best wishes, Love, Lots of love) + Name</div>'
-    + '<div class="box small"><b>Das kannst du benutzen</b><br>Linking words: because (weil), then (dann), later (später), after that (danach), but (aber), and (und)<br>Vergangenheit: play → played · visit → visited · watch → watched · go → went · eat → ate · see → saw · meet → met · be → was / were<br>Sätze: On Saturday I … · On Sunday we … · It was great / fun / boring. · What did you do …? · Did you … too?</div>'
-    + letter(1, 'mit deinem Bruder Fußball spielen (play football with my brother)', 'deine Oma besuchen (visit my grandma)', 'What did you do at the weekend? · Did you play football too? · How is your grandma?')
+    + '<div class="box small"><b>So geht es:</b> 🏠 Adresse und Datum · 👋 Dear … und How are you? · 💬 Erzählen (went, played …) · ❓ Frage · 💙 Please write back soon., Gruß, Name</div>'
+    + '<div class="box small"><b>Hilfe:</b> then = dann · because = weil · play → played · go → went · watch → watched · visit → visited · It was great.</div>'
+    + letter(1, '⚽ Samstag: Fußball spielen (play football)', '👵 Sonntag: Oma besuchen (visit my grandma)', 'What did you do at the weekend?')
     + '<div class="pb"></div>'
-    + letter(2, 'mit deiner Mama einkaufen gehen (go shopping with my mum)', 'mit deiner Cousine einen Film schauen (watch a film with my cousin)', 'What did you do last week? · Did you go shopping too? · What films do you like?')
-    + '<div class="box small"><b>Check:</b> ☐ Adresse und Datum ☐ Dear … ☐ How are you? ☐ Vergangenheit ☐ linking words ☐ Frage ☐ Please write back soon. ☐ Gruß und Name ☐ I, Wochentage, Monate groß</div>'
+    + letter(2, '🛍️ Samstag: einkaufen gehen (go shopping)', '🎬 Sonntag: einen Film schauen (watch a film)', 'Did you go shopping too?')
     + '</div>';
 }
 function arbeitsblatt(){
   const card = el('div', { class:'card' }); card.innerHTML = wsHTML();
   show(
     el('a', { class:'back', href:'#/' }, '← Startseite'),
-    el('h1', {}, '5 · Arbeitsblatt: Zwei Briefe schreiben'),
-    el('p', {}, 'Hier schreibst du zwei Briefe genau nach dem Schema. Die Aktivitäten und Ideen für die Frage sind schon vorgegeben. Drucke das Blatt aus und schreibe auf die Linien.'),
-    el('div', { class:'actions' }, el('button', { class:'btn', type:'button', onclick:() => { const d = $('#printArea'); d.innerHTML = wsHTML(); window.print(); } }, 'Arbeitsblatt drucken')),
+    el('h1', {}, '5 · Arbeitsblatt'),
+    el('p', {}, 'Schreibe zwei Briefe. Die Aktivitäten sind schon da. Drucke das Blatt aus.'),
+    el('div', { class:'actions' }, el('button', { class:'btn', type:'button', onclick:() => { $('#printArea').innerHTML = wsHTML(); window.print(); } }, '🖨️ Arbeitsblatt drucken')),
     card);
 }
 
 /* ================= Stationen ================= */
 const STATIONS = {
   beispiel: { ico:'📖', title:'Beispielbrief', desc:'Der Brief aus dem Buch', cls:'t1', direct:true, start: beispiel },
-  durcheinander: { ico:'🧩', title:'Der Brief ist durcheinander', desc:'Absätze in die richtige Reihenfolge', cls:'t2',
-    merk: '<p>Jemand hat die Absätze eines Briefes durcheinandergebracht. Du kennst die vier Teile schon:</p><ol><li>Adresse und Datum</li><li>Anrede und How are you?</li><li>Erzählen und eine Frage</li><li>Please write back soon., Gruß und Name</li></ol><p>Tippe die Absätze in der richtigen Reihenfolge an.</p>',
-    start: () => order(ABSAETZE, { id:'durcheinander', title:'Der Brief ist durcheinander', task:'Tippe die Absätze in der richtigen Reihenfolge an.', next:'luecken', again:() => STATIONS.durcheinander.start() }) },
-  luecken: { ico:'🔤', title:'Wörter fehlen', desc:'Lückenbrief: Anrede und wichtige Wörter', cls:'t3',
-    merk: '<p>In diesen Briefen fehlen Wörter, zum Beispiel die Anrede, Wörter in der Vergangenheit und der Gruß am Ende. Alle Wörter stehen in der Wortkiste. Wähle für jede Lücke das passende Wort.</p>',
+  durcheinander: { ico:'🧩', title:'Brief ordnen', desc:'Die Absätze sind durcheinander', cls:'t2',
+    merk: '<p>Die Absätze von Mias Brief sind durcheinander. Bring sie in die richtige Reihenfolge:</p><ol><li>🏠 Adresse und Datum</li><li>👋 Anrede und How are you?</li><li>💬 Erzählen und ❓ Frage</li><li>💙 Please write back soon., Gruß, Name</li></ol>',
+    start: () => order(ABSAETZE, { id:'durcheinander', title:'Brief ordnen', task:'Tippe die Absätze in der richtigen Reihenfolge an.', next:'luecken', again:() => STATIONS.durcheinander.start() }) },
+  luecken: { ico:'🔤', title:'Wörter fehlen', desc:'Lückenbrief', cls:'t3',
+    merk: '<p>In diesen Briefen fehlen Wörter. Die Wörter stehen in der Wortkiste. Wähle für jede Lücke das passende Wort.</p>',
     start: () => cloze(CLOZE, { id:'luecken', title:'Wörter fehlen', next:'schreiben', again:() => STATIONS.luecken.start() }) },
-  schreiben: { ico:'✍️', title:'Dein eigener Brief', desc:'Schritt für Schritt geführt', cls:'t4',
-    merk: '<p>Jetzt schreibst du deinen eigenen Brief, ganz langsam Schritt für Schritt:</p><ol><li>Du suchst dir zwei Aktivitäten vom Wochenende aus. Sie sind schon vorgegeben.</li><li>Adresse und Datum (ausgedacht)</li><li>Anrede und How are you?</li><li>Erzählen in der Vergangenheit und eine Frage an deinen Freund</li><li>Schluss mit Gruß und Namen</li></ol><p class="hint">Dein Brief wird nicht gespeichert und nicht gesendet.</p>',
+  schreiben: { ico:'✍️', title:'Dein Brief', desc:'Schritt für Schritt', cls:'t4',
+    merk: '<p>Jetzt schreibst du deinen eigenen Brief. Wir machen es ganz langsam:</p><ol><li>🗓️ Du bekommst zwei Aktivitäten vom Wochenende.</li><li>🏠 Adresse und Datum</li><li>👋 Anrede</li><li>💬 Erzählen und ❓ Frage</li><li>💙 Gruß und Name</li></ol><p class="hint">Dein Brief wird nicht gespeichert.</p>',
     start: () => wizard(), startLabel:'Brief schreiben' },
-  arbeitsblatt: { ico:'🖨️', title:'Arbeitsblatt', desc:'Zwei Briefe zum Ausdrucken', cls:'t5', direct:true, start: arbeitsblatt },
-  anrede: { ico:'💌', title:'Anrede & Schluss', desc:'Adresse, Datum, Dear …, Best wishes', cls:'t6',
-    merk: '<table class="tab"><tr><th>Anfang</th><th>Ende</th></tr><tr><td><span class="en">Dear Maike</span><br><span class="en">Hi Max!</span><br><span class="en">How are you?</span><br><span class="en">Thanks for your letter.</span></td><td><span class="en">Please write back soon.</span><br><span class="en">Best wishes</span><br><span class="en">Love</span><br><span class="en">Lots of love</span><br>und dein Name</td></tr></table><p class="hint">Adresse und Datum stehen rechts oben, zuerst die Adresse, darunter das Datum (6th November). Monate, Wochentage und I schreibt man groß.</p>',
-    start: () => quiz(shuffle(ANREDE).slice(0, 10), { id:'anrede', title:'Anrede & Schluss', again:() => STATIONS.anrede.start() }) },
-  phrases: { ico:'💬', title:'Wie sagt man das?', desc:'Wichtige Sätze auf Englisch', cls:'t7',
+  arbeitsblatt: { ico:'🖨️', title:'Arbeitsblatt', desc:'Zwei Briefe zum Drucken', cls:'t5', direct:true, start: arbeitsblatt },
+  anrede: { ico:'💌', title:'Anfang und Schluss', desc:'Adresse, Dear, Best wishes', cls:'t6',
+    merk: '<p>👋 Anfang: <span class="en">Dear Maike</span> · <span class="en">How are you?</span></p><p>💙 Ende: <span class="en">Please write back soon.</span> · <span class="en">Best wishes</span> · dein Name</p><p class="hint">Adresse und Datum stehen rechts oben.</p>',
+    start: () => quiz(shuffle(ANREDE).slice(0, 6), { id:'anrede', title:'Anfang und Schluss', again:() => STATIONS.anrede.start() }) },
+  phrases: { ico:'💬', title:'Wichtige Sätze', desc:'Deutsch und Englisch', cls:'t7',
     merk: '<table class="tab"><tr><th>Deutsch</th><th>Englisch</th></tr>'
-      + [['Wie geht es dir?','How are you?'],['Ich hoffe, es geht dir gut.','I hope you are fine.'],['Danke für deinen Brief.','Thanks for your letter.'],['Was hast du letzte Woche gemacht?','What did you do last week?'],['Bist du auch auf eine Party gegangen?','Did you go to a party too?'],['Bitte schreib bald zurück.','Please write back soon.'],['Ganz liebe Grüße','Lots of love']].map(r => '<tr><td>' + r[0] + '</td><td class="en">' + r[1] + '</td></tr>').join('') + '</table>',
-    start: () => quiz(shuffle(PHRASES).slice(0, 10), { id:'phrases', title:'Wie sagt man das?', again:() => STATIONS.phrases.start() }) },
-  past: { ico:'⏪', title:'Erzählen', desc:'Vergangenheit und linking words', cls:'t8',
-    merk: '<p>Erzähle, was passiert ist, im <b>Simple Past</b>:</p><table class="tab"><tr><th>regelmäßig (-ed)</th><th>unregelmäßig</th></tr><tr><td>play → played<br>watch → watched<br>visit → visited<br>help → helped<br>cook → cooked</td><td>go → went<br>see → saw<br>eat → ate<br>meet → met<br>have → had<br>buy → bought<br>be → was / were</td></tr></table><p><b>Linking words:</b> <span class="en">because</span> (weil), <span class="en">then</span> (dann), <span class="en">later</span> (später), <span class="en">after that</span> (danach), <span class="en">but</span> (aber), <span class="en">and</span> (und).</p>',
-    start: () => quiz(shuffle(PAST).slice(0, 10), { id:'past', title:'Erzählen', again:() => STATIONS.past.start() }) },
-  puzzle: { ico:'📄', title:'Brief-Puzzle', desc:'Ganze Briefe Zeile für Zeile ordnen', cls:'t1',
-    merk: '<p>Das ist die schwerere Variante: Ganze Briefe liegen Zeile für Zeile durcheinander. Tippe die Zeilen in der richtigen Reihenfolge an: Adresse, Datum, Anrede, Erzählen, Frage, Bitte um Antwort, Gruß, Name.</p>',
-    start: () => order(PUZZLE, { id:'puzzle', title:'Brief-Puzzle', task:'Tippe die Zeilen in der richtigen Reihenfolge an.', again:() => STATIONS.puzzle.start() }) },
-  detektiv: { ico:'🔍', title:'Fehlerdetektiv', desc:'Finde den Fehler im Brief', cls:'t2',
-    merk: '<p>In jedem kleinen Brief steckt ein Fehler. Achte auf:</p><ul><li>Großbuchstaben: <span class="en">Dear, I, Saturday, November</span></li><li>Vergangenheit: <span class="en">went</span> statt go, <span class="en">were</span> statt was bei we/they</li><li>Fragen: <span class="en">What did you do?</span></li><li>Satzanfang: <span class="en">How are you?</span></li></ul>',
-    start: () => quiz(shuffle(ERR).slice(0, 8), { id:'detektiv', title:'Fehlerdetektiv', again:() => STATIONS.detektiv.start() }) },
-  werkstatt: { ico:'🛠️', title:'Freie Schreibwerkstatt', desc:'Schreibe frei mit Bausteinen', cls:'t3',
-    merk: '<p>Wenn du schon sicher bist: Schreibe einen Brief mit eigenen Ideen. Mit den Bausteinen geht es leichter, am Ende prüfst du mit der Checkliste. Dein Text bleibt auf deinem Gerät, du kannst ihn kopieren oder ausdrucken.</p>',
-    start: () => workshop(), startLabel:'Brief schreiben' },
-  probe: { ico:'📝', title:'Mini-Probe', desc:'10 Aufgaben mit Übungsnote', cls:'t4',
-    merk: '<p>10 gemischte Aufgaben aus den Übungen. Du bekommst die Auswertung erst am Ende, wie in der Probe, und eine Übungsnote.</p>',
+      + [['Wie geht es dir?', 'How are you?'], ['Danke für deinen Brief.', 'Thanks for your letter.'], ['Was hast du gemacht?', 'What did you do?'], ['Bitte schreib bald zurück.', 'Please write back soon.'], ['Ganz liebe Grüße', 'Lots of love']].map(r => '<tr><td>' + r[0] + '</td><td class="en">' + r[1] + '</td></tr>').join('') + '</table>',
+    start: () => quiz(shuffle(PHRASES).slice(0, 6), { id:'phrases', title:'Wichtige Sätze', again:() => STATIONS.phrases.start() }) },
+  past: { ico:'⏪', title:'Erzählen', desc:'Was ist passiert?', cls:'t8',
+    merk: '<p>Es ist schon vorbei. Dann schreibst du:</p><p class="en">play → played<br>watch → watched<br>go → went<br>eat → ate<br>be → was / were</p><p><span class="en">because</span> = weil · <span class="en">then</span> = dann</p>',
+    start: () => quiz(shuffle(PAST).slice(0, 6), { id:'past', title:'Erzählen', again:() => STATIONS.past.start() }) },
+  probe: { ico:'📝', title:'Mini-Probe', desc:'8 Aufgaben mit Übungsnote', cls:'t1',
+    merk: '<p>8 Aufgaben. Das Ergebnis siehst du am Ende. Du bekommst eine Übungsnote.</p>',
     start: () => quiz(probeItems(), { id:'probe', title:'Mini-Probe', probe:true, again:() => STATIONS.probe.start() }), startLabel:'Probe starten' }
 };
 const PATH = ['beispiel', 'durcheinander', 'luecken', 'schreiben', 'arbeitsblatt'];
-const FESTIGEN = ['anrede', 'phrases', 'past', 'puzzle', 'detektiv', 'werkstatt', 'probe'];
+const FESTIGEN = ['anrede', 'phrases', 'past', 'probe'];
 
 /* ================= Seiten ================= */
 function tile(id, label){
@@ -834,11 +683,11 @@ function tile(id, label){
 }
 function home(){
   show(
-    el('h1', {}, 'Einen Brief schreiben'),
-    el('p', { class:'muted' }, 'Englisch · Klasse 6. Hier lernst du Schritt für Schritt, wie du einen Brief an einen Freund oder eine Freundin schreibst. Fange bei Schritt 1 an.'),
+    el('h1', {}, '✉️ Einen Brief schreiben'),
+    el('p', { class:'muted' }, 'Englisch · Klasse 6. Du lernst Schritt für Schritt, wie du einen Brief an einen Freund schreibst. Fange bei 1 an.'),
     el('h2', {}, 'Schritt für Schritt'),
     el('div', { class:'tiles' }, PATH.map((id, k) => tile(id, String(k + 1)))),
-    el('h2', {}, 'Zum Festigen'),
+    el('h2', {}, 'Noch mehr trainieren'),
     el('div', { class:'tiles' }, FESTIGEN.map(id => tile(id))),
     el('div', { class:'card qr' }, el('img', { src:'qr-code.png', alt:'QR-Code zu dieser Seite', onerror:function(){ this.closest('.qr').hidden = true; } }),
       el('p', {}, 'Mit dem Handy öffnen: QR-Code scannen.')));
