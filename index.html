@@ -685,12 +685,12 @@ function home(){
   show(
     el('h1', {}, '✉️ Einen Brief schreiben'),
     el('p', { class:'muted' }, 'Englisch · Klasse 6. Du lernst Schritt für Schritt, wie du einen Brief an einen Freund schreibst. Fange bei 1 an.'),
+    el('div', { class:'card qr' }, el('img', { src:'qr-code.png', alt:'QR-Code zu dieser Seite', onerror:function(){ this.closest('.qr').hidden = true; } }),
+      el('p', {}, 'Mit dem Handy öffnen: QR-Code scannen.')),
     el('h2', {}, 'Schritt für Schritt'),
     el('div', { class:'tiles' }, PATH.map((id, k) => tile(id, String(k + 1)))),
     el('h2', {}, 'Noch mehr trainieren'),
-    el('div', { class:'tiles' }, FESTIGEN.map(id => tile(id))),
-    el('div', { class:'card qr' }, el('img', { src:'qr-code.png', alt:'QR-Code zu dieser Seite', onerror:function(){ this.closest('.qr').hidden = true; } }),
-      el('p', {}, 'Mit dem Handy öffnen: QR-Code scannen.')));
+    el('div', { class:'tiles' }, FESTIGEN.map(id => tile(id))));
 }
 function stationPage(id){
   const s = STATIONS[id], b = load()[id];
