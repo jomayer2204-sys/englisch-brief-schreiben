@@ -252,14 +252,14 @@ const CLOZE = [
     { p:['What did you do last week?'] },
     { p:['Please write ', {g:'back'}, ' soon.'] },
     { p:[{g:'Best wishes'}] }, { p:['Mia'] } ] },
-  { title:'Der Brief von Ben', bank:['Dear','played','Then','was','Love'], lines:[
+  { title:'Der Brief von Tom', bank:['Dear','played','Then','was','Love'], lines:[
     { r:1, p:['3 Green Street'] }, { r:1, p:['Leeds LS1 4AB'] }, { r:1, p:['8th December'] },
     { p:[{g:'Dear'}, ' Lisa'] },
     { p:['How are you?'] },
     { p:['On Saturday I ', {g:'played'}, ' football. ', {g:'Then'}, ' we watched a film. It ', {g:'was'}, ' fun!'] },
     { p:['What did you do at the weekend?'] },
     { p:['Please write back soon.'] },
-    { p:[{g:'Love'}] }, { p:['Ben'] } ] }
+    { p:[{g:'Love'}] }, { p:['Tom'] } ] }
 ];
 /* Schritt 4: vorgegebene Aktivitäten */
 const ACTS = [
@@ -568,7 +568,7 @@ function wizard(){
     } else if (step === 2){
       body = [el('h2', {}, '👋 Teil 2: Anrede'),
         el('p', {}, 'Wie fängst du an?'), radios('greet', ['Dear', 'Hi']),
-        field('Name deines Freundes (ausgedacht)', 'name', 'z. B. Tom'),
+        field('Name deines Freundes (ausgedacht)', 'name', 'z. B. Max'),
         el('p', { class:'hint' }, 'Danach schreibst du: How are you?')];
     } else if (step === 3){
       const a = S.set, ic = ACT_ICO[a.id];
