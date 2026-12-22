@@ -126,6 +126,7 @@ label.lab{display:block;font-weight:700;margin:.7em 0 .2em}
 .radios .chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
 .wspage{border:3px solid var(--text);padding:14px 16px;margin:14px 0}
 .wspage h1{font-size:1.8rem;text-align:center;margin:.1em 0 .2em}
+.wspage h1 svg{height:1.2em;width:auto;vertical-align:-.25em}
 .wspage .nm{text-align:center}
 .ws h1{font-size:1.3rem}
 .ws h2{font-size:1.1rem;margin-top:1em}
@@ -650,10 +651,11 @@ function wizard(){
 }
 
 /* ================= Schritt 5: Arbeitsblatt ================= */
+const ENV_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 86" aria-hidden="true"><rect x="4" y="12" width="112" height="70" rx="6" fill="#fff" stroke="#000" stroke-width="4"/><path d="M7 17 L60 56 L113 17" fill="none" stroke="#000" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 79 L45 43 M113 79 L75 43" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/><path d="M60 66 C46 55 51 45 60 52 C69 45 74 55 60 66Z" fill="#e0574d" stroke="#000" stroke-width="2.5" stroke-linejoin="round"/></svg>';
 function wsHTML(){
   const lines = n => '<div class="wl"></div>'.repeat(n);
   const page = (sat, sun, q, brk) =>
-    '<div class="wspage' + (brk ? ' pb' : '') + '"><h1>A letter to a friend</h1><p class="nm">Name: ______________________ &nbsp; Datum: ______________</p>'
+    '<div class="wspage' + (brk ? ' pb' : '') + '"><h1>' + ENV_SVG + ' A letter to a friend</h1><p class="nm">Name: ______________________ &nbsp; Datum: ______________</p>'
     + '<div class="box"><b>Dein Wochenende:</b><br>' + sat + '<br>' + sun + '<br><b>Frage-Idee:</b> ' + q + '<br><b>Hilfe:</b> then = dann · because = weil · played · went · watched · visited</div>'
     + '<div class="lbl">1 Adresse und Datum (rechts oben)</div>' + lines(2)
     + '<div class="lbl">2 Begrüßung: Dear … und How are you?</div>' + lines(2)
