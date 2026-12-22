@@ -124,6 +124,9 @@ label.lab{display:block;font-weight:700;margin:.7em 0 .2em}
 .setcard[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
 .radios{display:flex;gap:8px;flex-wrap:wrap}
 .radios .chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.wspage{border:3px solid var(--text);padding:14px 16px;margin:14px 0}
+.wspage h1{font-size:1.8rem;text-align:center;margin:.1em 0 .2em}
+.wspage .nm{text-align:center}
 .ws h1{font-size:1.3rem}
 .ws h2{font-size:1.1rem;margin-top:1em}
 .ws .box{border:2px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}
@@ -140,12 +143,20 @@ label.lab{display:block;font-weight:700;margin:.7em 0 .2em}
 }
 #printArea{display:none}
 .prewrap{white-space:pre-wrap;font-family:Calibri,Carlito,sans-serif;font-size:14pt;line-height:1.6;color:#000}
+@page{size:A4;margin:0}
 @media print{
   header.top,main,footer{display:none!important}
   #printArea{display:block!important;color:#000;font-family:Calibri,Carlito,sans-serif;font-size:11pt;line-height:1.35}
   #printArea .box{border:1.5px solid #000}
   #printArea .wl{border-bottom:1.5px solid #000}
   #printArea .pb{break-before:page}
+  #printArea .wspage{box-sizing:border-box;height:285mm;margin:6mm;border:1.6mm solid #000;padding:8mm 10mm;font-size:15pt;overflow:hidden}
+  #printArea .wspage h1{font-size:30pt;text-align:center;margin:0 0 3mm}
+  #printArea .wspage .nm{text-align:center;margin:0 0 4mm}
+  #printArea .wspage .box{padding:3mm 4mm;margin:0 0 3mm}
+  #printArea .wspage .lbl{font-weight:700;margin-top:4.5mm}
+  #printArea .wspage .wl{height:10.4mm}
+  #printArea .prewrap{padding:20mm}
 }
 </style>
 </head>
@@ -641,21 +652,18 @@ function wizard(){
 /* ================= Schritt 5: Arbeitsblatt ================= */
 function wsHTML(){
   const lines = n => '<div class="wl"></div>'.repeat(n);
-  const letter = (no, sat, sun, q) =>
-    '<h2>✉️ Brief ' + no + '</h2>'
-    + '<div class="box"><b>Dein Wochenende:</b><br>' + sat + '<br>' + sun + '<br><b>Frage-Idee:</b> ' + q + '</div>'
-    + '<div class="lbl">🏠 1 Adresse und Datum (rechts oben)</div>' + lines(2)
-    + '<div class="lbl">👋 2 Begrüßung: Dear … und How are you?</div>' + lines(2)
-    + '<div class="lbl">💬 3 Erzähle von dir: Samstag und Sonntag</div>' + lines(4)
-    + '<div class="lbl">❓ 4 Stelle Fragen an deinen Freund</div>' + lines(1)
-    + '<div class="lbl">💙 5 Schluss: Please write back soon. – Gruß – Name</div>' + lines(3);
+  const page = (sat, sun, q, brk) =>
+    '<div class="wspage' + (brk ? ' pb' : '') + '"><h1>A letter to a friend</h1><p class="nm">Name: ______________________ &nbsp; Datum: ______________</p>'
+    + '<div class="box"><b>Dein Wochenende:</b><br>' + sat + '<br>' + sun + '<br><b>Frage-Idee:</b> ' + q + '<br><b>Hilfe:</b> then = dann · because = weil · played · went · watched · visited</div>'
+    + '<div class="lbl">1 Adresse und Datum (rechts oben)</div>' + lines(2)
+    + '<div class="lbl">2 Begrüßung: Dear … und How are you?</div>' + lines(2)
+    + '<div class="lbl">3 Erzähle von dir: Samstag und Sonntag</div>' + lines(4)
+    + '<div class="lbl">4 Stelle Fragen an deinen Freund</div>' + lines(2)
+    + '<div class="lbl">5 Schluss: Please write back soon. – Gruß – Name</div>' + lines(3)
+    + '</div>';
   return '<div class="ws">'
-    + '<h1>Englisch · Einen Brief schreiben</h1><p>Name: ______________________ &nbsp; Datum: ______________</p>'
-    + '<div class="box small"><b>So geht es:</b> 🏠 1 Adresse und Datum · 👋 2 Begrüßung (Dear … und How are you?) · 💬 3 Erzähle von dir (went, played …) · ❓ 4 Stelle Fragen · 💙 5 Schluss (Please write back soon., Gruß, Name)</div>'
-    + '<div class="box small"><b>Hilfe:</b> then = dann · because = weil · play → played · go → went · watch → watched · visit → visited · It was great.</div>'
-    + letter(1, '⚽ Samstag: Fußball spielen (play football)', '👵 Sonntag: Oma besuchen (visit my grandma)', 'What did you do at the weekend?')
-    + '<div class="pb"></div>'
-    + letter(2, '🛍️ Samstag: einkaufen gehen (go shopping)', '🎬 Sonntag: einen Film schauen (watch a film)', 'Did you go shopping too?')
+    + page('Samstag: Fußball spielen (play football)', 'Sonntag: Oma besuchen (visit my grandma)', 'What did you do at the weekend?', false)
+    + page('Samstag: einkaufen gehen (go shopping)', 'Sonntag: einen Film schauen (watch a film)', 'Did you go shopping too?', true)
     + '</div>';
 }
 function arbeitsblatt(){
