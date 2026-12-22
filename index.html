@@ -130,6 +130,14 @@ label.lab{display:block;font-weight:700;margin:.7em 0 .2em}
 .ws .wl{border-bottom:1.5px solid var(--line);height:2.2em}
 .ws .lbl{font-weight:700;margin-top:.7em}
 .ws .small{font-size:.9em}
+@supports not (aspect-ratio:1/1){
+  /* ältere Safari-Versionen kennen gap bei Flexbox nicht */
+  header.top .in>*,.row>*,.actions>*,.chips>*,.radios>*,.bankbox>*{margin:0 8px 8px 0}
+  .actions{margin-top:14px}
+  .blk .bi{margin-right:12px}
+  .qr img{margin-right:16px}
+  .check label input{margin-right:10px}
+}
 #printArea{display:none}
 .prewrap{white-space:pre-wrap;font-family:Calibri,Carlito,sans-serif;font-size:14pt;line-height:1.6;color:#000}
 @media print{
@@ -149,6 +157,22 @@ label.lab{display:block;font-weight:700;margin:.7em 0 .2em}
   <button type="button" id="reset">Fortschritt zurücksetzen</button><br><span id="stand">Stand 21.12.2026</span></p>
 </footer>
 <div id="printArea"></div>
+<script>
+/* Kompatibilität für ältere iPads/Safari-Versionen und sichtbare Fehlermeldung */
+(function(){
+  if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(typeof arguments[i]==='string'?document.createTextNode(arguments[i]):arguments[i]);};}
+  if(!Array.prototype.flat){Array.prototype.flat=function(){return this.reduce(function(a,x){return a.concat(x);},[]);};}
+  window.addEventListener('error',function(e){
+    var a=document.getElementById('app'); if(!a||a.children.length) return;
+    var d=document.createElement('div'); d.className='card';
+    var h=document.createElement('h2'); h.textContent='Die Seite konnte nicht richtig geladen werden';
+    var p=document.createElement('p'); p.textContent='Bitte die Seite neu laden. Hilft das nicht, bitte Safari/iPadOS aktualisieren oder einen anderen Browser nutzen.';
+    var q=document.createElement('p'); q.className='hint'; q.textContent='Fehler: '+(e.message||'unbekannt');
+    d.appendChild(h);d.appendChild(p);d.appendChild(q);a.appendChild(d);
+  });
+})();
+</script>
+<noscript><p style="padding:16px">Diese Seite braucht JavaScript. Bitte JavaScript einschalten.</p></noscript>
 
 <script>
 'use strict';
